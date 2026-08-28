@@ -1,37 +1,91 @@
 <!DOCTYPE html>
-<html>
- <head>
-  <title>6s Consulting</title>
+<html lang="en">
+<head>
 <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
-    <style>
-        *{margin:0; box-sizing: border-box;}
-        .menubar{ background-color: rgb(7, 5, 57);
-        height:100px;}
-
-        .menubar a { color:#000;text-decoration: none; padding:20px; background-color: aliceblue; margin-left:10px; }
-         .menubar a:hover{ background-color:#eadecd;}
-            .d-flex{display: flex;}
-            .d-justify-content-center{justify-content: center;}
-    .d-align-item-center{align-items: center;}
-    </style>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Padmashree | UI/UX Designer & CSE Graduate</title>
+<meta name="description" content="Padmashree's UI/UX and technology portfolio.">
+<style>
+:root{--bg:#f7f6f2;--ink:#171717;--muted:#666;--card:#fff;--line:#deddd7;--accent:#7c5cff}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:var(--bg);color:var(--ink);line-height:1.6}
+a{text-decoration:none;color:inherit}
+nav{position:fixed;top:18px;left:50%;transform:translateX(-50%);width:min(1080px,92%);background:rgba(255,255,255,.84);backdrop-filter:blur(16px);border:1px solid var(--line);border-radius:18px;padding:12px 18px;display:flex;justify-content:space-between;align-items:center;z-index:10;box-shadow:0 8px 30px rgba(0,0,0,.05)}
+.logo{font-weight:800;letter-spacing:-.04em}.navlinks{display:flex;gap:22px;font-size:14px;color:#555}.navlinks a:hover{color:var(--accent)}
+section{width:min(1080px,92%);margin:auto;padding:105px 0 55px}
+.hero{min-height:100vh;display:grid;align-items:center;grid-template-columns:1.25fr .75fr;gap:50px;padding-top:145px}
+.kicker{font-size:14px;font-weight:700;color:var(--accent);margin-bottom:16px}
+h1{font-size:clamp(52px,8vw,92px);line-height:.96;letter-spacing:-.07em;max-width:800px}
+.hero p{font-size:19px;color:var(--muted);max-width:650px;margin:28px 0}
+.btns{display:flex;gap:12px;flex-wrap:wrap}.btn{padding:13px 19px;border-radius:12px;border:1px solid var(--ink);font-weight:700;font-size:14px}.primary{background:var(--ink);color:#fff}.btn:hover{transform:translateY(-2px)}
+.orb{width:310px;height:310px;border-radius:50%;background:radial-gradient(circle at 30% 25%,#fff 0 8%,#b9adff 25%,#7c5cff 55%,#33216d 100%);box-shadow:0 35px 90px rgba(124,92,255,.28);margin:auto}
+.section-title{display:flex;justify-content:space-between;gap:20px;align-items:end;margin-bottom:35px}.section-title h2{font-size:42px;letter-spacing:-.05em}.section-title p{color:var(--muted);max-width:480px}
+.about{display:grid;grid-template-columns:1fr 1fr;gap:25px}.panel{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:30px}.panel h3{margin-bottom:12px;font-size:22px}.panel p{color:var(--muted)}
+.skills{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}.tag{border:1px solid var(--line);background:#fff;padding:8px 12px;border-radius:999px;font-size:13px}
+.projects{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}.project{background:var(--card);border:1px solid var(--line);border-radius:24px;overflow:hidden;transition:.25s}.project:hover{transform:translateY(-5px);box-shadow:0 18px 45px rgba(0,0,0,.07)}
+.cover{height:220px;padding:25px;display:flex;align-items:end;background:linear-gradient(135deg,#171717,#5d4bb4);color:#fff}.cover.alt{background:linear-gradient(135deg,#f1e9d8,#bba78d);color:#171717}.cover.third{background:linear-gradient(135deg,#d9e6ff,#6d8fd8);color:#171717}.cover.fourth{background:linear-gradient(135deg,#e9e1ff,#ad8cff)}
+.cover span{font-size:13px;opacity:.75}.project-body{padding:24px}.project-body h3{font-size:23px}.project-body p{color:var(--muted);margin:9px 0 18px}
+.case{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:22px}.case div{padding:24px;background:#fff;border:1px solid var(--line);border-radius:18px}.case h4{margin-bottom:7px}.case p{color:var(--muted);font-size:14px}
+.timeline{border-left:2px solid var(--line);padding-left:25px}.item{position:relative;margin-bottom:30px}.item:before{content:"";position:absolute;left:-32px;top:7px;width:12px;height:12px;background:var(--accent);border-radius:50%}.item h3{font-size:21px}.item small{color:var(--accent);font-weight:700}.item p{color:var(--muted);margin-top:7px}
+.contact{background:var(--ink);color:#fff;border-radius:28px;padding:55px;margin-bottom:70px}.contact p{color:#bbb;max-width:620px;margin:12px 0 25px}.contact .btn{border-color:#fff}.contact .primary{background:#fff;color:#171717}
+footer{text-align:center;color:#777;font-size:13px;padding:0 0 35px}
+@media(max-width:760px){nav{padding:12px 14px}.navlinks{gap:11px;font-size:12px}.navlinks a:nth-child(2),.navlinks a:nth-child(3){display:none}.hero,.about,.projects,.case{grid-template-columns:1fr}.hero{padding-top:140px}.orb{width:220px;height:220px}.section-title{display:block}.section-title h2{font-size:34px;margin-bottom:8px}section{padding:80px 0 35px}}
+</style>
 </head>
 <body>
-    <div class="menubar d-flex d-justify-content-center d-align-item-center">
-        <a href="index.html">Home</a>
-        <a href="About.html">About</a>
-        <a href="Service.html">Service</a>
-        <a href="Contact.html">Contact</a>
- </div> 
-<br>
- </head>
- <body>
-<div style="text-align: center;">
-<img src="6s/img/canva2.JPG" width="1500px">
-<br>
+<nav><a class="logo" href="#home">PADMASHREE.</a><div class="navlinks"><a href="#about">About</a><a href="#work">Work</a><a href="#experience">Experience</a><a href="#contact">Contact</a></div></nav>
 
+<section class="hero" id="home">
+<div>
+<div class="kicker">COMPUTER SCIENCE × DESIGN</div>
+<h1>Designing simple experiences for real people.</h1>
+<p>Hi, I'm Padmashree — a Computer Science Engineering graduate and UI/UX designer passionate about user-centered design, research, and creating intuitive digital products.</p>
+<div class="btns"><a class="btn primary" href="#work">View my work ↗</a><a class="btn" href="#contact">Let's connect</a></div>
+</div>
+<div class="orb" aria-label="Abstract design artwork"></div>
+</section>
 
+<section id="about">
+<div class="section-title"><h2>About me</h2><p>A designer with a technology background, combining problem-solving and visual thinking to create useful, accessible interfaces.</p></div>
+<div class="about">
+<div class="panel"><h3>My approach</h3><p>I start by understanding the user and the problem, then move through research, ideation, wireframes, prototypes, and testing. I enjoy turning complex ideas into clean, easy-to-use experiences.</p><div class="skills"><span class="tag">User Research</span><span class="tag">UI/UX Design</span><span class="tag">Wireframing</span><span class="tag">Prototyping</span><span class="tag">Figma</span><span class="tag">Design Thinking</span></div></div>
+<div class="panel"><h3>Technology background</h3><p>My Computer Science Engineering education gives me a strong foundation in technology and problem solving, while my UI/UX training helps me bridge the gap between people, products, and technology.</p><div class="skills"><span class="tag">Python</span><span class="tag">SQL</span><span class="tag">HTML/CSS</span><span class="tag">GitHub</span><span class="tag">Figma</span></div></div>
+</div>
+</section>
+
+<section id="work">
+<div class="section-title"><h2>Selected work</h2><p>Projects that show my ability to think through a problem, structure an experience, and communicate a solution visually.</p></div>
+<div class="projects">
+<article class="project"><div class="cover"><div><span>UI/UX • PRODUCT DESIGN</span><h2>Recommendation Platform</h2></div></div><div class="project-body"><h3>Personalized Movie & Book Recommendation</h3><p>A concept for a personalized recommendation website designed to help users discover movies and books through a simple, engaging interface.</p><div class="skills"><span class="tag">Research</span><span class="tag">Figma</span><span class="tag">Prototype</span></div></div></article>
+<article class="project"><div class="cover alt"><div><span>WEB • UX</span><h2>Healthcare Experience</h2></div></div><div class="project-body"><h3>Hospital Management System</h3><p>A web development internship project focused on organizing hospital information and creating a more structured digital workflow.</p><div class="skills"><span class="tag">Web</span><span class="tag">UX</span><span class="tag">Problem Solving</span></div></div></article>
+<article class="project"><div class="cover third"><div><span>USER RESEARCH • CONCEPT</span><h2>People First</h2></div></div><div class="project-body"><h3>User Research & Experience Design</h3><p>Exploring user needs, pain points, and behaviors to translate insights into practical interface and product decisions.</p><div class="skills"><span class="tag">Interviews</span><span class="tag">Insights</span><span class="tag">Ideation</span></div></div></article>
+<article class="project"><div class="cover fourth"><div><span>VISUAL DESIGN</span><h2>Interface Studies</h2></div></div><div class="project-body"><h3>UI Design Explorations</h3><p>A collection of interface explorations focused on hierarchy, consistency, visual clarity, and modern interaction patterns.</p><div class="skills"><span class="tag">UI Design</span><span class="tag">Components</span><span class="tag">Visuals</span></div></div></article>
+</div>
+</section>
+
+<section>
+<div class="section-title"><h2>Design process</h2><p>A repeatable process that keeps the user at the center of every design decision.</p></div>
+<div class="case">
+<div><h4>01 — Understand</h4><p>Research the users, context, goals, and pain points.</p></div>
+<div><h4>02 — Define</h4><p>Turn observations into a clear problem statement and priorities.</p></div>
+<div><h4>03 — Explore</h4><p>Generate ideas and map possible user flows and solutions.</p></div>
+<div><h4>04 — Prototype & test</h4><p>Create prototypes, gather feedback, and improve the experience.</p></div>
+</div>
+</section>
+
+<section id="experience">
+<div class="section-title"><h2>Experience & education</h2><p>My journey combines engineering education with hands-on design learning.</p></div>
+<div class="timeline">
+<div class="item"><small>EDUCATION</small><h3>Computer Science Engineering</h3><p>Saveetha Engineering College — engineering foundation across programming, databases, AI/ML, web technologies, and problem solving.</p></div>
+<div class="item"><small>INTERNSHIP</small><h3>Web Development — Hospital Management</h3><p>Worked on a hospital management web project and gained practical exposure to building technology solutions around real-world workflows.</p></div>
+<div class="item"><small>DESIGN</small><h3>UI/UX Intensive Learning</h3><p>Developed practical skills in user-centered design, Figma, wireframing, prototyping, visual design, and UX thinking.</p></div>
+</div>
+</section>
+
+<section id="contact">
+<div class="contact"><div class="kicker">LET'S WORK TOGETHER</div><h2 style="font-size:clamp(35px,6vw,60px);line-height:1;letter-spacing:-.05em">Have a role or project in mind?</h2><p>I'm currently open to opportunities in UI/UX, User Research, Graphic Design, and technology-focused roles where I can learn, contribute, and grow.</p><div class="btns"><a class="btn primary" href="mailto:yazhinikhanna@gmail.com">Email me</a><a class="btn" href="tel:+917418089705">Call: 7418089705</a><a class="btn" href="https://www.linkedin.com/" target="_blank">LinkedIn ↗</a></div><p style="margin-top:18px;font-size:14px;color:#aaa">7418089705 &nbsp;•&nbsp; yazhinikhanna@gmail.com</p></div>
+</section>
+<footer>© 2026 Padmashree. Designed with curiosity and care.</footer>
 </body>
 </html>
-
